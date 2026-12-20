@@ -16,12 +16,14 @@ esac
 mkdir -p ergebnis
 bash ci/ereignis_symbole.sh
 START=$(date +%s)
+export GNSS_PROBE=5
 bash ./lauf.sh "$NAME" 1040 "$EV" "$SENS"
 DAUER=$(( $(date +%s) - START ))
 L=laeufe/$NAME.log
 {
   echo "szenario=$NAME wanduhr_s=$DAUER"
   grep -E "GNSS_EINSPEISUNG_FERTIG|Lesebloecke|AUSWERTUNG" "$L"
+  grep PROBE "$L" | awk 'NR%2==1' | head -300
   echo "sat_fix_type=$(grep -A1 'sat_fix_type' "$L" | tail -1)"
 } | tee ergebnis/$NAME.txt
 F=0

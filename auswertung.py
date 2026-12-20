@@ -49,4 +49,5 @@ def probe(monitor, t):
     bus = monitor.Machine.SystemBus
     st = bus.ReadDoubleWord(_sym['system_state']) if 'system_state' in _sym else -1
     tk = bus.ReadDoubleWord(_sym['xTickCount']) if 'xTickCount' in _sym else -1
-    print("PROBE t=%.0f system_state=0x%X ticks=%d" % (t, st, tk))
+    fx = bus.ReadByte(_sym['coordinates'] + 43) if 'coordinates' in _sym else -1
+    print("PROBE t=%.0f system_state=0x%X sat_fix_type=%d ticks=%d" % (t, st, fx, tk))
