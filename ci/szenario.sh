@@ -1,5 +1,5 @@
 #!/bin/bash
-# Ein Szenario in Renode (1050 s virtuelle Flugzeit). Aufruf: ci/szenario.sh NAME   (aus dem Repo-Wurzelordner)
+# Ein Szenario in Renode (1040 s GNSS (1050 s virtuelle Zeit) Flugzeit). Aufruf: ci/szenario.sh NAME   (aus dem Repo-Wurzelordner)
 # Ergebnis: laeufe/NAME.log (+ ergebnis/NAME.txt mit den Pruefwerten); Exit 1 bei Abweichung.
 set -u
 cd "$(dirname "$0")/.." || exit 1
@@ -16,7 +16,7 @@ esac
 mkdir -p ergebnis
 bash ci/ereignis_symbole.sh
 START=$(date +%s)
-bash ./lauf.sh "$NAME" 1050 "$EV" "$SENS"
+bash ./lauf.sh "$NAME" 1040 "$EV" "$SENS"
 DAUER=$(( $(date +%s) - START ))
 L=laeufe/$NAME.log
 {

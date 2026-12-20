@@ -4,7 +4,7 @@ name: Renode-Simulator (Larus-Firmware)
 # NICHT bei jedem Push: nachts (02:30 MEZ) und von Hand. Hoechstens 4 Jobs gleichzeitig, hartes Zeitlimit.
 on:
   schedule:
-    - cron: "30 1 * * *"
+    - cron: "30 1 * * 1,3,5"   # Mo/Mi/Fr 02:30 MEZ
   workflow_dispatch:
 
 permissions:
