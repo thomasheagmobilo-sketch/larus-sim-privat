@@ -34,4 +34,12 @@ chk "NMEA-Einspeisung 10400"       $(grep -q "GNSS_EINSPEISUNG_FERTIG 10400" "$L
 TK=$(grep -o 'ticks=[0-9]*' "$L" | tail -1 | cut -d= -f2)
 chk "Ticks ~ Simulationszeit (ticks=${TK:-0}, 1040000..1060000)" $([ "${TK:-0}" -ge 1040000 ] && [ "${TK:-0}" -le 1060000 ]; echo $?)
 chk "kein offener Absturzbericht" $(grep -q "crashfile_ptr=0x0" "$L"; echo $?)
+# Wirkung der Stoerung muss im Lauf sichtbar sein (PROBE alle 5 s): Szenario ohne Wirkung waere wertlos
+case $NAME in
+  G1_gnss) chk "Fixverlust sichtbar: sat_fix_type=0 bei t=370" $(grep -q "PROBE t=370 .*sat_fix_type=0" "$L"; echo $?)
+           chk "Fix zurueck bei t=710" $(grep -q "PROBE t=710 .*sat_fix_type=1" "$L"; echo $?) ;;
+  P_pitot) chk "Pitot-Ausfall sichtbar: system_state=0x20099 bei t=370" $(grep -q "PROBE t=370 system_state=0x20099" "$L"; echo $?)
+           chk "Pitot zurueck bei t=500" $(grep -q "PROBE t=500 system_state=0x20299" "$L"; echo $?) ;;
+  P_mti)   chk "MTi-Ausfall wirkt (system_state=0x20299 am Ende)" $(grep -q "AUSWERTUNG system_state=0x20299" "$L"; echo $?) ;;
+esac
 exit $F
