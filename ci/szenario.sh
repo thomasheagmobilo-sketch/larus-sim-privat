@@ -24,12 +24,12 @@ L=laeufe/$NAME.log
   echo "szenario=$NAME wanduhr_s=$DAUER"
   grep -E "GNSS_EINSPEISUNG_FERTIG|Lesebloecke|AUSWERTUNG" "$L"
   grep PROBE "$L" | awk 'NR%2==1' | head -300
-  echo "sat_fix_type=$(grep -A1 'sat_fix_type' "$L" | tail -1)"
+  echo "sat_fix_type=$(grep -A1 "^sat_fix_type" "$L" | tail -1)"
 } | tee ergebnis/$NAME.txt
 F=0
 chk() { if [ "$2" = 0 ]; then echo "OK    $1"; else echo "FEHLT $1"; F=1; fi; }
 chk "keine Fault-/Error-Handler"  $(grep -q "BusFault_Handler=0, Error_Handler=0, HardFault_Handler=0, MemManage_Handler=0, Reset_Handler=1, UsageFault_Handler=0" "$L"; echo $?)
-chk "GNSS-Fix am Ende (sat_fix_type=1)" $(grep -A1 'sat_fix_type' "$L" | grep -q '^0x01'; echo $?)
+chk "GNSS-Fix am Ende (sat_fix_type=1)" $(grep -A1 "^sat_fix_type" "$L" | grep -q '^0x01'; echo $?)
 chk "NMEA-Einspeisung 10400"       $(grep -q "GNSS_EINSPEISUNG_FERTIG 10400" "$L"; echo $?)
 TK=$(grep -o 'ticks=[0-9]*' "$L" | tail -1 | cut -d= -f2)
 chk "Ticks ~ Simulationszeit (ticks=${TK:-0}, 1040000..1060000)" $([ "${TK:-0}" -ge 1040000 ] && [ "${TK:-0}" -le 1060000 ]; echo $?)
