@@ -1,0 +1,8 @@
+ccm: Memory.MappedMemory @ sysbus 0x10000000
+    size: 0x10000
+
+backup_sram: Memory.MappedMemory @ sysbus 0x40024000
+    size: 0x1000
+
+usart6: UART.STM32_UART @ sysbus <0x40011400, +0x100>
+    -> nvic@71

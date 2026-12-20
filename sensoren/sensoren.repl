@@ -1,0 +1,22 @@
+sensoren: Sensors.LarusSensorHub @ sysbus 0x4FFF0000
+
+ms5611: Sensors.LarusMS5611 @ i2c2 0x77
+
+pitot: Sensors.LarusPitot @ i2c1 0x28
+
+mti1: Sensors.LarusMTi1 @ spi1
+    DRDY -> gpioPortD@12
+
+adc1: Sensors.LarusADC @ sysbus 0x40012000
+
+dwt: Sensors.LarusDWT @ sysbus 0xE0001000
+
+gpioPortA:
+    4 -> exti@4 | mti1@0
+
+gpioPortD:
+    13 -> exti@13 | mti1@1
+
+spi1:
+    DMAReceive -> dma2@0
+    DMASend -> dma2@5

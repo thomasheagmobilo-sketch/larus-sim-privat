@@ -1,0 +1,10 @@
+# GNSS-Einspeisung (virtuelle Zeit). Voraussetzung: start.resc (oder lauf.resc) ist schon geladen.
+# Einstellungen per Umgebungsvariablen (Standard in Klammern):
+#   GNSS_CSV (fluege/synthetisch.csv)  GNSS_MODUS (m9n | f9p | x20d)  GNSS_SEKUNDEN (20)
+#   GNSS_START (0 = ab Sekunde der CSV)  GNSS_VORLAUF (1 = Sekunden Vorlauf; danach wartet das Skript, bis der GNSS-Task der Firmware bereit ist)
+# Optional davor: include @.../gnss/sd_umgehen.resc  (Kommunikations-Task wartet nicht auf SD-Karte, nur solange SD-Emulation fehlt)
+include @/Volumes/Arbeit/bau/renode_sim/larus/gnss/symbole.resc
+sysbus Unregister sysbus.usart3
+machine LoadPlatformDescription @/Volumes/Arbeit/bau/renode_sim/larus/gnss/gnss_ergaenzung.repl
+python "import os; os.environ.setdefault('GNSS_DIR','/Volumes/Arbeit/bau/renode_sim/larus/gnss');"
+python "import sys; sys.path.insert(0, os.environ['GNSS_DIR']); import gnss_feed; gnss_feed.init(monitor); e = os.environ.get; N = gnss_feed.fahren(monitor, e('GNSS_CSV', os.environ['GNSS_DIR'] + '/fluege/synthetisch.csv'), e('GNSS_MODUS','m9n'), float(e('GNSS_SEKUNDEN','20')), float(e('GNSS_VORLAUF','1')), float(e('GNSS_START','0')), ereignisse=gnss_feed.ereignisse_aus_text(e('GNSS_EREIGNISSE',''))); print('GNSS_EINSPEISUNG_FERTIG %d' % N)"

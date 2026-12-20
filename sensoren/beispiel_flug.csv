@@ -1,0 +1,3 @@
+t,StaticPressurePa,DynamicPressurePa,AccZ
+0,95000,0,9.80665
+10,85000,1000,9.80665

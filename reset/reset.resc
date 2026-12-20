@@ -1,0 +1,13 @@
+# WWDG-Modell + Reset-Ablauf. Nach start.resc/sd/sensoren/gnss-Includes laden (Peripherien muessen existieren).
+include @/Volumes/Arbeit/bau/renode_sim/larus/reset/stm32f4_wwdg.cs
+machine LoadPlatformDescription @/Volumes/Arbeit/bau/renode_sim/larus/reset/wwdg.repl
+logLevel 1 sysbus.wwdg
+# SYSRESETREQ (NVIC_SystemReset, AIRCR 0xE000ED0C): Renodes NVIC setzt nur die CPU zurueck -> stattdessen vollstaendiger Reset
+$py_sysresetreq="""
+if (value >> 16) == 0x5FA and (value & 4):
+    monitor.Machine['sysbus.wwdg'].TriggerSysResetReq()
+"""
+sysbus AddWatchpointHook 0xE000ED0C DoubleWord Write $py_sysresetreq
+python "import sys; sys.path.insert(0,'/Volumes/Arbeit/bau/renode_sim/larus/reset'); import rcc_flags"
+rcc AddAfterReadDoubleWordHook 0x74 "import sys; sys.path.insert(0,'/Volumes/Arbeit/bau/renode_sim/larus/reset'); import rcc_flags; value = rcc_flags.lesen(monitor, value)"
+rcc AddAfterWriteDoubleWordHook 0x74 "import sys; sys.path.insert(0,'/Volumes/Arbeit/bau/renode_sim/larus/reset'); import rcc_flags; rcc_flags.schreiben(monitor, value)"

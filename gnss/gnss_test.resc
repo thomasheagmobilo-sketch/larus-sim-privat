@@ -1,0 +1,8 @@
+# Automatischer Test: Boot, GNSS-Einspeisung, Pruefung der Firmware-Variablen (siehe gnss_test.sh)
+include @/Volumes/Arbeit/bau/renode_sim/larus/start.resc
+include @/Volumes/Arbeit/bau/renode_sim/larus/gnss/symbole.resc
+include @/Volumes/Arbeit/bau/renode_sim/larus/gnss/sd_umgehen.resc
+sysbus Unregister sysbus.usart3
+machine LoadPlatformDescription @/Volumes/Arbeit/bau/renode_sim/larus/gnss/gnss_ergaenzung.repl
+include @/Volumes/Arbeit/bau/renode_sim/larus/gnss/gnss_test_lauf.py
+quit

@@ -1,0 +1,13 @@
+# SD-Karten-Ergaenzung fuer den Larus-Simulator (aendert start.resc / larus_ergaenzung.repl nicht).
+# Optional vorher setzen:  $sd_image="/pfad/zu/karte.img"   (Standard: sd/sdkarte.img)
+$sd_image ?= "/Volumes/Arbeit/bau/renode_sim/larus/sd/sdkarte.img"
+include @/Volumes/Arbeit/bau/renode_sim/larus/start.resc
+# 1) Flash-Controller mit Interrupt (Voraussetzung, damit die EEPROM-Emulation und damit der uSD-Task weiterlaeuft)
+sysbus Unregister sysbus.flash_controller
+include @/Volumes/Arbeit/bau/renode_sim/larus/sd/stm32f4_flash_irq.cs
+machine LoadPlatformDescription @/Volumes/Arbeit/bau/renode_sim/larus/sd/flash_irq.repl
+# 2) SDIO-Controller + SD-Karte (Image-Datei)
+include @/Volumes/Arbeit/bau/renode_sim/larus/sd/stm32f4_sdio.cs
+machine LoadPlatformDescription @/Volumes/Arbeit/bau/renode_sim/larus/sd/sdio.repl
+sdio SetImage $sd_image
+sdio InsertCard

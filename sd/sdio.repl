@@ -1,0 +1,7 @@
+sdio: Miscellaneous.STM32F4_SDIO @ sysbus 0x40012C00
+    imagePath: "/Volumes/Arbeit/bau/renode_sim/larus/sd/sdkarte.img"
+    verbose: false
+    IRQ -> nvic@49
+    DMARx -> dma2@3
+    DMATx -> dma2@6
+    CardDetect -> gpioPortC@13

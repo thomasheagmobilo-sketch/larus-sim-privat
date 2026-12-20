@@ -1,0 +1,5 @@
+laeufe/
+*.img
+renode_*/
+toolchain/
+.DS_Store

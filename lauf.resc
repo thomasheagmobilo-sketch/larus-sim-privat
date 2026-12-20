@@ -1,0 +1,9 @@
+include @/Volumes/Arbeit/bau/renode_sim/larus/start.resc
+usart1 CreateFileBackend @/tmp/rn_u1.txt true
+usart2 CreateFileBackend @/tmp/rn_u2.txt true
+usart3 CreateFileBackend @/tmp/rn_u3.txt true
+usart6 CreateFileBackend @/tmp/rn_u6.txt true
+emulation RunFor "00:00:20"
+cpu PC
+cpu ExecutedInstructions
+quit

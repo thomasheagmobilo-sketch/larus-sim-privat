@@ -1,0 +1,10 @@
+using sysbus
+mach create "larus"
+machine LoadPlatformDescription @/Volumes/Arbeit/bau/renode_sim/larus/stm32f4_168.repl
+machine LoadPlatformDescription @/Volumes/Arbeit/bau/renode_sim/larus/larus_ergaenzung.repl
+sysbus LoadELF @/Volumes/Arbeit/bau/renode_sim/larus/firmware/larus.elf
+logLevel 3
+showAnalyzer usart1
+showAnalyzer usart2
+showAnalyzer usart3
+showAnalyzer usart6

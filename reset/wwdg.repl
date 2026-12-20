@@ -1,0 +1,4 @@
+wwdg: Timers.STM32F4_WWDG @ sysbus 0x40002C00
+    IRQ -> nvic@0
+
+bootalias: Timers.STM32F4_BootAlias @ sysbus 0x0

@@ -1,0 +1,7 @@
+// Ergaenzung fuer die GNSS-Einspeisung:
+// USART3 (GNSS-Empfaenger) mit richtigem Takt (APB1 = 42 MHz, sonst rechnet Renode mit 8 MHz -> 22 statt 115 kBaud)
+// und DMA-Anforderung von USART3-RX an DMA1 Stream 1 (die Firmware nutzt HAL_UART_Receive_DMA).
+usart3: UART.STM32_UART @ sysbus <0x40004800, +0x100>
+    frequency: 42000000
+    -> nvic@39
+    DMARequest -> dma1@1

@@ -1,0 +1,10 @@
+# automatisch erzeugt von symbole_holen.sh: Kommunikations-Task wartet nicht auf die SD-Karte
+# (setzt beim Start von communicator_runnable den Zaehler der Semaphore setup_file_handling_completed auf 1)
+cpu AddHook 0x08011b68 "b=self.Bus; b.WriteDoubleWord(b.ReadDoubleWord(0x20000918)+0x38, 1)"
+# Flash-Controller von Renode loest keinen FLASH-Interrupt aus: Quittung der Semaphore flash_isr_to_task selbst geben
+cpu AddHook 0x080237bc "b=self.Bus; b.WriteDoubleWord(b.ReadDoubleWord(0x2000de28)+0x38, 1)"
+cpu AddHook 0x08023598 "b=self.Bus; b.WriteDoubleWord(b.ReadDoubleWord(0x2000de28)+0x38, 1)"
+# ... und den HAL-Zustand pFlash (Lock/ProcedureOnGoing) nach jedem Aufruf zuruecksetzen (sonst HAL_BUSY -> ASSERT -> Crashdump)
+cpu AddHook 0x0801e456 "b=self.Bus; [b.WriteDoubleWord(0x2000e0ac+i, 0) for i in range(0, 32, 4)]"
+cpu AddHook 0x0801e5d2 "b=self.Bus; [b.WriteDoubleWord(0x2000e0ac+i, 0) for i in range(0, 32, 4)]"
+cpu AddHook 0x0801ec82 "b=self.Bus; [b.WriteDoubleWord(0x2000e0ac+i, 0) for i in range(0, 32, 4)]"

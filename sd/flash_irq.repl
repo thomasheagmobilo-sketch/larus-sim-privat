@@ -1,0 +1,6 @@
+flash_irq: Miscellaneous.STM32F4_FlashIrq @ sysbus 0x40023C00
+    flashBase: 0x08000000
+    IRQ -> nvic@4
+
+optionbytes: Memory.MappedMemory @ sysbus 0x1FFFC000
+    size: 0x400

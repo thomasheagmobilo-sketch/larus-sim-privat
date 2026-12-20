@@ -1,0 +1,5 @@
+# Sensor-Ergaenzung fuer den Larus-Simulator. Nach start.resc einbinden:
+#   include @/Volumes/Arbeit/bau/renode_sim/larus/start.resc
+#   include @/Volumes/Arbeit/bau/renode_sim/larus/sensoren/sensoren.resc
+include @/Volumes/Arbeit/bau/renode_sim/larus/sensoren/larus_sensoren.cs
+machine LoadPlatformDescription @/Volumes/Arbeit/bau/renode_sim/larus/sensoren/sensoren.repl

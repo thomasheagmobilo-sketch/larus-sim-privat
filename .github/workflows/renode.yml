@@ -1,0 +1,56 @@
+name: Renode-Simulator (Larus-Firmware)
+
+# Simuliert die STM32-Firmware (firmware/larus.elf) in Renode, 1050 s virtuelle Flugzeit je Szenario.
+# NICHT bei jedem Push: nachts (02:30 MEZ) und von Hand. Hoechstens 4 Jobs gleichzeitig, hartes Zeitlimit.
+on:
+  schedule:
+    - cron: "30 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: renode
+  cancel-in-progress: false
+
+jobs:
+  szenarien:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      max-parallel: 4
+      fail-fast: false
+      matrix:
+        szenario: [A_basis, G1_gnss, P_pitot, P_mti]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Werkzeuge (mtools, Mono-Abhaengigkeiten fuer Renode)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq mtools
+      - name: Arm GNU Toolchain 14.3.rel1 (nm/objdump fuer Symbole)
+        run: |
+          curl -fsSL -o arm.tar.xz https://developer.arm.com/-/media/Files/downloads/gnu/14.3.rel1/binrel/arm-gnu-toolchain-14.3.rel1-x86_64-arm-none-eabi.tar.xz
+          tar xf arm.tar.xz -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/arm-gnu-toolchain-14.3.rel1-x86_64-arm-none-eabi/bin" >> "$GITHUB_PATH"
+          rm arm.tar.xz
+      - name: Renode 1.17.1 (portable, linux-x64)
+        run: |
+          curl -fsSL -o renode.tgz https://github.com/renode/renode/releases/download/v1.17.1/renode-1.17.1.linux-portable.tar.gz
+          mkdir -p "$GITHUB_WORKSPACE/../renode_1.17.1-portable"
+          tar xzf renode.tgz -C "$GITHUB_WORKSPACE/../renode_1.17.1-portable" --strip-components=1
+          rm renode.tgz
+          ls "$GITHUB_WORKSPACE/../renode_1.17.1-portable" | head
+      - name: Pfade umschreiben
+        run: bash ci/pfade.sh
+      - name: Szenario ${{ matrix.szenario }}
+        run: bash ci/szenario.sh ${{ matrix.szenario }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: renode-${{ matrix.szenario }}
+          path: |
+            laeufe/*.log
+            ergebnis/
+          retention-days: 30

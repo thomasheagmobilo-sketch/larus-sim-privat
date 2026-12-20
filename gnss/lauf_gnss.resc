@@ -1,0 +1,11 @@
+# Beispiel: Firmware starten, synthetischen Flug einspeisen, danach SAT_FIX und Position ausgeben.
+#   GNSS_SEKUNDEN=60 GNSS_START=40 renode --disable-xwt --console lauf_gnss.resc
+include @/Volumes/Arbeit/bau/renode_sim/larus/start.resc
+include @/Volumes/Arbeit/bau/renode_sim/larus/gnss/symbole.resc
+include @/Volumes/Arbeit/bau/renode_sim/larus/gnss/sd_umgehen.resc
+include @/Volumes/Arbeit/bau/renode_sim/larus/gnss/gnss_einspeisen.resc
+echo "coordinates.sat_fix_type (1 = Fix):"
+sysbus ReadByte $ADR_SAT_FIX_TYPE
+echo "coordinates.SATS_number:"
+sysbus ReadByte $ADR_SATS
+quit
